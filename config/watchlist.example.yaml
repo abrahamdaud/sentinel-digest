@@ -1,0 +1,37 @@
+# Contoh watchlist — salin ke watchlist.yaml atau isi secret WATCHLIST_YAML.
+# Watchlist asli TIDAK boleh di-commit ke repo publik.
+name: contoh-lab
+include_unmatched_kev: true
+default_criticality: medium
+
+items:
+  - vendor: Apache
+    product: Log4j
+    versions: ["2.14.1", "2.15.0"]
+    criticality: critical
+    internet_facing: true
+    notes: "Legacy logging di beberapa service internal"
+
+  - vendor: OpenSSL
+    product: OpenSSL
+    versions: []  # semua versi
+    criticality: high
+    internet_facing: true
+
+  - vendor: Microsoft
+    product: Windows
+    versions: []
+    criticality: high
+    internet_facing: false
+
+  - vendor: Canonical
+    product: Ubuntu
+    versions: ["22.04", "24.04"]
+    criticality: medium
+    internet_facing: false
+
+  - vendor: nginx
+    product: nginx
+    versions: ["1.24.0"]
+    criticality: high
+    internet_facing: true

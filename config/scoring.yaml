@@ -1,0 +1,20 @@
+# Bobot skor risiko (0–100 scale pieces). Sesuaikan sesuai kebijakan organisasi.
+kev_base: 40.0
+kev_ransomware_bonus: 15.0
+epss_weight: 25.0
+epss_spike_bonus: 10.0
+cvss_weight: 20.0
+internet_facing_bonus: 15.0
+critical_asset_bonus: 15.0
+high_asset_bonus: 8.0
+public_poc_bonus: 10.0
+match_pasti_bonus: 5.0
+
+# Ambang tingkat prioritas
+p0_threshold: 85.0
+p1_threshold: 65.0
+p2_threshold: 45.0
+p3_threshold: 25.0
+
+# Aturan keras: KEV + cocok aset → minimal level ini
+kev_plus_asset_min_level: "P1"
