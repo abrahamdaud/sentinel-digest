@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Data & cache (SQLite rebuilt from data branch)
+data/
+*.db
+*.sqlite
+*.sqlite3
+.cache/
+cache/
+tmp/
+temp/
+
+# Local watchlist (real one comes from secret)
+config/watchlist.yaml
+!config/watchlist.example.yaml
+
+# Outputs
+output/
+reports/
+digest_*.md
+digest_*.html
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Coverage
+coverage.xml
+.coverage.*
