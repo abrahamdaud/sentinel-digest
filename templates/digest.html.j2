@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ title }}</title>
+  <style>
+    :root { --bg:#0f1419; --card:#1a2332; --text:#e7ecf3; --muted:#8b9bb4; --p0:#ff4d4f; --p1:#fa8c16; --p2:#fadb14; --p3:#52c41a; --p4:#8c8c8c; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1rem; line-height: 1.5; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; margin-top: 1.5rem; border-bottom: 1px solid #2a3548; padding-bottom: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #2a3548; }
+    .card { background: var(--card); border-radius: 8px; padding: 0.9rem 1rem; margin: 0.6rem 0; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; color: #111; }
+    .P0 { background: var(--p0); } .P1 { background: var(--p1); } .P2 { background: var(--p2); }
+    .P3 { background: var(--p3); } .P4 { background: var(--p4); color: #fff; }
+    ul.reasons { margin: 0.3rem 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.88rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  <p>Dibuat: {{ generated_at }} · Total: {{ total }}</p>
+  <h2>Ringkasan</h2>
+  <table>
+    <tr><th>Tingkat</th><th>Jumlah</th><th>Aksi</th></tr>
+    <tr><td><span class="badge P0">P0</span></td><td>{{ counts.get('P0', 0) }}</td><td>Patch sekarang</td></tr>
+    <tr><td><span class="badge P1">P1</span></td><td>{{ counts.get('P1', 0) }}</td><td>Patch sekarang</td></tr>
+    <tr><td><span class="badge P2">P2</span></td><td>{{ counts.get('P2', 0) }}</td><td>Jadwalkan</td></tr>
+    <tr><td><span class="badge P3">P3</span></td><td>{{ counts.get('P3', 0) }}</td><td>Pantau</td></tr>
+    <tr><td><span class="badge P4">P4</span></td><td>{{ counts.get('P4', 0) }}</td><td>Informasional</td></tr>
+  </table>
+  {% for level in ['P0', 'P1', 'P2', 'P3', 'P4'] %}
+  {% set items = by_level.get(level, []) %}
+  {% if items %}
+  <h2>{{ level }}</h2>
+  {% for s in items %}
+  <div class="card">
+    <h3><span class="badge {{ level }}">{{ level }}</span> {{ s.cve.cve_id }} — {{ s.action.value }}</h3>
+    <div>Skor: <strong>{{ s.score }}</strong> · Aset: {{ s.matched_assets | join(', ') or '—' }} · KEV: {{ 'Ya' if s.cve.in_kev else 'Tidak' }}</div>
+    <ul class="reasons">{% for r in s.reasons %}<li><strong>{{ r.factor }}</strong>: {{ r.detail }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endfor %}
+  <footer>sentinel-digest — hanya defensif</footer>
+</body>
+</html>

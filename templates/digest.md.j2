@@ -1,0 +1,51 @@
+# {{ title }}
+
+**Dibuat:** {{ generated_at }}  
+**Total temuan relevan:** {{ total }}
+
+## Ringkasan
+
+| Tingkat | Jumlah | Aksi |
+|---------|--------|------|
+| P0 | {{ counts.get('P0', 0) }} | Patch sekarang |
+| P1 | {{ counts.get('P1', 0) }} | Patch sekarang |
+| P2 | {{ counts.get('P2', 0) }} | Jadwalkan |
+| P3 | {{ counts.get('P3', 0) }} | Pantau |
+| P4 | {{ counts.get('P4', 0) }} | Informasional |
+
+{% if health %}
+## Status Sumber Data
+
+| Sumber | Status | Catatan | Record |
+|--------|--------|---------|--------|
+{% for h in health %}
+| {{ h.name }} | {{ h.status }} | {{ h.message or '—' }} | {{ h.records }} |
+{% endfor %}
+{% endif %}
+
+{% for level in ['P0', 'P1', 'P2', 'P3', 'P4'] %}
+{% set items = by_level.get(level, []) %}
+{% if items %}
+## {{ level }}
+
+{% for s in items %}
+### {{ s.cve.cve_id }} — {{ s.action.value }}
+
+- **Skor internal:** {{ s.score }}
+- **Aset cocok:** {{ s.matched_assets | join(', ') or '—' }} (keyakinan: {{ s.match_confidence }})
+- **KEV:** {{ 'Ya' if s.cve.in_kev else 'Tidak' }}{% if s.cve.kev_ransomware %} ⚠️ ransomware{% endif %}
+- **EPSS:** {% if s.cve.epss_score is not none %}{{ '%.4f'|format(s.cve.epss_score) }}{% else %}belum ada{% endif %}
+- **CVSS:** {% if s.cve.primary_score is not none %}{{ s.cve.primary_score }}{% else %}belum ada{% endif %}
+- **Tenggat:** {{ s.deadline.strftime('%Y-%m-%d') if s.deadline else '—' }}
+- **Judul:** {{ s.cve.title or '—' }}
+- **Alasan:**
+{% for r in s.reasons %}
+  - **{{ r.factor }}**: {{ r.detail }}{% if r.contribution %} (+{{ r.contribution }}){% endif %}
+{% endfor %}
+
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+---
+*Dihasilkan oleh [sentinel-digest](https://github.com/abrahamdaud/sentinel-digest). Hanya defensif — tidak menjalankan exploit atau memindai sistem.*
